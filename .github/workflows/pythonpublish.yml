@@ -100,7 +100,7 @@ jobs:
       # uv publish finds the .publish.attestation files and uploads them,
       # and PyPI shows them as provenance on the release's files.
       - name: Generate attestations
-        uses: astral-sh/attest-action@v0.0.7
+        uses: astral-sh/attest-action@v0.0.8
       - name: Publish
         # --check-url skips files already on PyPI, so a re-run after a
         # failed release step does not fail here. Attestations need
