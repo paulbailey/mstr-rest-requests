@@ -16,7 +16,12 @@ dependencies = [
 aws = ["boto3"]
 azure = ["azure-identity", "azure-keyvault-secrets"]
 gcp = ["google-cloud-secret-manager"]
-docs = ["sphinx>=8.1,<10", "sphinx-rtd-theme>=3"]
+# Sphinx 9.2 is the first to allow docutils 0.23.1, which has security fixes.
+# It needs Python 3.13, so the docs only build there.
+docs = [
+    "sphinx>=9.2,<10; python_version >= '3.13'",
+    "sphinx-rtd-theme>=3.1.1; python_version >= '3.13'",
+]
 requests = ["requests", "requests-toolbelt"]
 # httpx is a core dependency since 2.0; these are kept so existing
 # install commands keep working.
@@ -30,8 +35,8 @@ Repository = "https://github.com/paulbailey/mstr-rest-requests"
 [dependency-groups]
 dev = [
     "pytest",
-    "sphinx>=8.1,<10",
-    "sphinx-rtd-theme>=3",
+    "sphinx>=9.2,<10; python_version >= '3.13'",
+    "sphinx-rtd-theme>=3.1.1; python_version >= '3.13'",
     "pytest-cov>=7,<8",
     "types-requests>=2.25.11,<3",
     "ruff>=0.17.3,<0.18",

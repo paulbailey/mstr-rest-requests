@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Changed
+- The `docs` extra now needs Python 3.13 or later and installs nothing on older versions. This allows docutils 0.23.1, which fixes CVE-2026-144963 and CVE-2026-144966. The library itself still supports Python 3.11 and later.
 
 ## [2.5.0]
 ### Changed
