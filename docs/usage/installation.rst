@@ -47,7 +47,7 @@ Run the test suite:
 
    uv run pytest
 
-Build the documentation:
+Build the documentation (needs Python 3.13 or later):
 
 .. code-block:: bash
 
